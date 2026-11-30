@@ -174,6 +174,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function closeModal() {
       setWelcomeModalShowFalse();
+      if ((window.location.hash || "").toLowerCase() === "#schedule" && window.history && typeof window.history.replaceState === "function") {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
       overlay.classList.remove("is-visible");
       document.body.classList.remove("tv-wm-locked");
       document.removeEventListener("keydown", onEscKey);
@@ -256,8 +259,18 @@ document.addEventListener("DOMContentLoaded", function () {
     window.addEventListener("load", syncFloatingModalPosition);
   }
 
+  function isScheduleHash() {
+    return (window.location.hash || "").toLowerCase() === "#schedule";
+  }
+
   initFloatingModalButton();
-  openWelcomeModal({ force: false, delayMs: 350 });
+  openWelcomeModal({ force: isScheduleHash(), delayMs: isScheduleHash() ? 150 : 350 });
+
+  window.addEventListener("hashchange", function () {
+    if (isScheduleHash()) {
+      openWelcomeModal({ force: true, delayMs: 0 });
+    }
+  });
 
   function initPhoneCountrySelectors() {
     const telInputs = document.querySelectorAll('input[type="tel"]');
