@@ -115,6 +115,7 @@
         '</a>' +
         '</div>' +
         '<div class="mobile-sidebar-contact-info">' +
+        '<a href="mailto:ankur@techvery.com" class="mobile-sidebar-email">ankur@techvery.com</a>' +
         '<a href="mailto:aliah@techvery.com" class="mobile-sidebar-email">aliah@techvery.com</a>' +
         '</div>' +
         '<div class="mobile-sidebar-socials">' +

@@ -402,7 +402,7 @@ body.mobile-nav-locked {
 
 /* About Page Team/Leadership Slider Card (Fixed 350px Height & Social Icons Flex End) */
 .about-1-team-card {
-    height: 350px !important;
+    max-height: 400px !important;
     box-sizing: border-box !important;
 }
 
@@ -449,7 +449,7 @@ body.mobile-nav-locked {
 }
 
 .about-1-team-grid {
-    height: 350px !important;
+    max-height: 450px !important;
 }
 
 .about-1-team-number-wrapper {
@@ -2845,7 +2845,7 @@ body>div>section:last-of-type,
     color: #5D5D5D !important;
 }
 
-/* Tech Stack Pills on Light Service Pages (Service A, etc.) */
+/* Tech Stack Pills on Light Service Pages (Service , etc.) */
 .service-1-tag-wrapper .home-1-service-tag {
     background-color: #f4f5f8 !important;
     border: 1px solid rgba(32, 39, 117, 0.1) !important;
@@ -2864,7 +2864,7 @@ body>div>section:last-of-type,
 }
 
 /* ==========================================================================
-   Service 1 / Service A Page Left Column Image Height & Alignment
+   Service 1 / Service  Page Left Column Image Height & Alignment
    ========================================================================== */
 .service-1-card-grid {
     align-items: stretch !important;
@@ -3645,7 +3645,7 @@ body>div>section:last-of-type,
         margin-top: 4px !important;
     }
 
-    /* About A Hero Section (about-2-wrapper & about-2-hero-grid) Responsive Styles */
+    /* About  Hero Section (about-2-wrapper & about-2-hero-grid) Responsive Styles */
     .about-2-wrapper {
         width: 100% !important;
         display: flex !important;
@@ -3783,7 +3783,7 @@ body>div>section:last-of-type,
         display: block !important;
     }
 
-    /* Service 1 / Service A Page Responsive Card Spacing */
+    /* Service 1 / Service  Page Responsive Card Spacing */
     .service-1-card-grid {
         display: flex !important;
         flex-direction: column !important;
@@ -4467,4 +4467,992 @@ body>div>section:last-of-type,
     /* .contact-map-section {
         padding: 20px 0 50px 0;
     } */
+}
+
+/* ==========================================================================
+   Welcome "Meet in Dubai" Modal Popup
+   ========================================================================== */
+body.tv-wm-locked {
+    overflow: hidden !important;
+}
+
+.tv-wm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(5, 9, 20, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.tv-wm-overlay *,
+.tv-wm-overlay *::before,
+.tv-wm-overlay *::after {
+    box-sizing: border-box;
+}
+
+.tv-wm-overlay.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.tv-wm-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 28px 70px rgba(5, 9, 20, 0.42), 0 4px 16px rgba(0, 0, 0, 0.12);
+    /* border: 1px solid rgba(255, 255, 255, 0.14); */
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    transform: translateY(18px) scale(0.97);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tv-wm-overlay.is-visible .tv-wm-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.tv-wm-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    background: rgba(255, 255, 255, 0.94);
+    color: #111827;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tv-wm-close-btn:hover {
+    background: #fee2e2;
+    border-color: rgba(212, 0, 0, 0.25);
+    color: #D40000;
+    transform: rotate(90deg) scale(1.05);
+}
+
+.tv-wm-close-btn:focus-visible {
+    outline: 2px solid #D40000;
+    outline-offset: 2px;
+}
+
+/* Left Panel: Dubai Leadership */
+.tv-wm-left {
+    position: relative;
+    background-color: #050914;
+    background-image:
+        radial-gradient(circle at 15% 18%, rgba(212, 0, 0, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 88% 82%, rgba(32, 39, 117, 0.38) 0%, transparent 55%),
+        linear-gradient(155deg, #0b1124 0%, #050914 100%);
+    color: #ffffff;
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    overflow: hidden;
+}
+
+.tv-wm-left::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 36px 36px;
+    pointer-events: none;
+}
+
+.tv-wm-left-top,
+.tv-wm-founders,
+.tv-wm-location {
+    position: relative;
+    z-index: 1;
+}
+
+.tv-wm-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f8fafc;
+    margin-bottom: 16px;
+}
+
+.tv-wm-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #D40000;
+    box-shadow: 0 0 0 0 rgba(212, 0, 0, 0.7);
+    animation: tvWmPulse 2s infinite;
+}
+
+@keyframes tvWmPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(212, 0, 0, 0.65);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(212, 0, 0, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(212, 0, 0, 0);
+    }
+}
+
+.tv-wm-left-title {
+    margin: 0 0 10px 0;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.tv-wm-left-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(226, 232, 240, 0.85);
+}
+
+.tv-wm-founders {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.tv-wm-founder-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.tv-wm-founder-card:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.24);
+}
+
+.tv-wm-founder-img-wrap {
+    width: 100%;
+    aspect-ratio: 4 / 3.8;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1e293b;
+}
+
+.tv-wm-founder-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.tv-wm-founder-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.tv-wm-founder-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+}
+
+.tv-wm-founder-role {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(203, 213, 225, 0.85);
+    line-height: 1.3;
+    margin-top: 2px;
+}
+
+.tv-wm-linkedin-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #0a66c2;
+    border: 1px solid #0a66c2;
+    color: #ffffff !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-decoration: none !important;
+    box-shadow: 0 2px 8px rgba(10, 102, 194, 0.35);
+    transition: all 0.25s ease;
+}
+
+.tv-wm-linkedin-btn:hover {
+    background: rgba(10, 102, 194, 0.78);
+    border-color: rgba(147, 197, 253, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 0 18px rgba(10, 102, 194, 0.75);
+    transform: translateY(-1px);
+}
+
+/* About Us Creative People LinkedIn Button (Match Welcome Modal Blue + Blur Hover) */
+.about-1-team-card .home-1-team-social-media-wrapper .social-media-link.white,
+.about-1-team-card .home-1-team-social-media-wrapper .social-media-link {
+    background-color: #0a66c2 !important;
+    border: 1px solid #0a66c2 !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 10px rgba(10, 102, 194, 0.3) !important;
+    transition: all 0.25s ease !important;
+}
+
+.about-1-team-card .home-1-team-social-media-wrapper .social-media-link.white:hover,
+.about-1-team-card .home-1-team-social-media-wrapper .social-media-link:hover {
+    background-color: rgba(10, 102, 194, 0.78) !important;
+    border-color: rgba(147, 197, 253, 0.55) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    box-shadow: 0 0 18px rgba(10, 102, 194, 0.7) !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+}
+
+.tv-wm-linkedin-btn svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+}
+
+.tv-wm-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 12.5px;
+    color: rgba(226, 232, 240, 0.82);
+    line-height: 1.4;
+}
+
+.tv-wm-location svg {
+    width: 16px;
+    height: 16px;
+    color: #D40000;
+    flex-shrink: 0;
+}
+
+/* Right Panel: CTA-Style Form */
+.tv-wm-right {
+    background: #f5f5f5;
+    padding: 30px 32px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.tv-wm-form-header {
+    margin-bottom: 14px;
+    padding-right: 32px;
+}
+
+.tv-wm-form-title {
+    margin: 0 0 6px 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #111111;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+}
+
+.tv-wm-form-subtitle {
+    margin: 0;
+    font-size: 14px;
+    color: #5d5d5d;
+    line-height: 1.45;
+}
+
+.tv-wm-form-divider {
+    width: 100%;
+    height: 1px;
+    background-color: #e3e3e3;
+    margin-bottom: 16px;
+}
+
+.tv-wm-form-wrapper {
+    width: 100%;
+}
+
+.tv-wm-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.tv-wm-input,
+.tv-wm-select,
+.tv-wm-textarea {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #e3e3e3;
+    border-radius: 8px;
+    color: #111827;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.4;
+    padding: 13px 16px;
+    margin: 0;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.tv-wm-input,
+.tv-wm-select {
+    height: 48px;
+}
+
+.tv-wm-select {
+    cursor: pointer;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235d5d5d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px 16px;
+}
+
+.tv-wm-select:invalid {
+    color: #6b7280;
+}
+
+.tv-wm-select option {
+    color: #111827;
+    background: #ffffff;
+}
+
+.tv-wm-textarea {
+    min-height: 88px;
+    resize: vertical;
+}
+
+.tv-wm-input::placeholder,
+.tv-wm-textarea::placeholder {
+    color: #6b7280;
+}
+
+.tv-wm-input:focus,
+.tv-wm-select:focus,
+.tv-wm-textarea:focus {
+    border-color: #D40000;
+    box-shadow: 0 0 0 3px rgba(212, 0, 0, 0.12);
+}
+
+.tv-wm-submit-btn {
+    width: 100%;
+    height: 50px;
+    border-radius: 8px;
+    background-color: #D40000 !important;
+    border: 1px solid #D40000 !important;
+    color: #ffffff !important;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tv-wm-submit-btn:hover:not(:disabled) {
+    background-color: #b30000 !important;
+    border-color: #b30000 !important;
+    box-shadow: 0 8px 24px rgba(212, 0, 0, 0.35);
+    transform: translateY(-1px);
+}
+
+.tv-wm-submit-btn:disabled {
+    opacity: 0.72;
+    cursor: not-allowed;
+}
+
+.tv-wm-form-wrapper .w-form-done,
+.tv-wm-form-wrapper .w-form-fail {
+    display: none;
+    background: #ffffff;
+    border: 1px solid #e3e3e3;
+    border-radius: 14px;
+    padding: 26px 20px;
+    text-align: center;
+}
+
+.tv-wm-form-wrapper .w-form-fail {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-color: rgba(212, 0, 0, 0.25);
+    background: #fef2f2;
+}
+
+.tv-wm-status-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin: 0 auto 12px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tv-wm-status-icon--success {
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+}
+
+.tv-wm-status-icon--error {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 8px;
+    background: rgba(212, 0, 0, 0.12);
+    color: #D40000;
+}
+
+.tv-wm-status-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.45;
+}
+
+.tv-wm-status-subtext {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #5d5d5d;
+}
+
+@media screen and (max-width: 860px) {
+    .tv-wm-overlay {
+        padding: 12px;
+        align-items: center;
+    }
+
+    .tv-wm-dialog {
+        grid-template-columns: 1fr;
+        max-width: 540px;
+        overflow-y: auto;
+        border-radius: 20px;
+    }
+
+    .tv-wm-left {
+        padding: 28px 22px 22px;
+        gap: 18px;
+    }
+
+    .tv-wm-left-title {
+        font-size: 23px;
+        padding-right: 36px;
+    }
+
+    .tv-wm-right {
+        padding: 24px 22px 26px;
+    }
+
+    .tv-wm-form-header {
+        padding-right: 0;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .tv-wm-founders {
+        gap: 10px;
+    }
+
+    .tv-wm-founder-card {
+        padding: 10px;
+    }
+
+    .tv-wm-founder-name {
+        font-size: 13px;
+    }
+
+    .tv-wm-founder-role {
+        font-size: 11px;
+    }
+
+    .tv-wm-input,
+    .tv-wm-textarea {
+        font-size: 16px;
+    }
+}
+
+/* Global CTA / Contact Form Success & Error Card */
+.contact-form-message-wrapper.tv-form-status-card {
+    background: #ffffff !important;
+    border: 1px solid #e3e3e3 !important;
+    border-radius: 14px !important;
+    padding: 32px 24px !important;
+    text-align: center !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08) !important;
+}
+
+.contact-form-message-wrapper.tv-form-status-card--error {
+    margin-top: 12px !important;
+    padding: 18px 20px !important;
+    border-color: rgba(212, 0, 0, 0.25) !important;
+    background: #fef2f2 !important;
+}
+
+.contact-form-message-wrapper.tv-form-status-card .tv-wm-status-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.contact-form-message-wrapper.tv-form-status-card .tv-wm-status-subtext {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #5d5d5d;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   Country Code Selector Phone Input
+   ========================================================================== */
+.tv-phone-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: stretch;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+.tv-phone-wrapper:focus-within {
+    border-color: #ff5911;
+    box-shadow: 0 0 0 3px rgba(255, 89, 17, 0.12);
+}
+
+.tv-phone-country-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 12px;
+    background: #f8fafc;
+    border: none;
+    border-right: 1px solid #e5e7eb;
+    border-radius: 3px 0 0 3px;
+    cursor: pointer;
+    flex-shrink: 0;
+    color: #111827;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.tv-phone-country-btn:hover {
+    background: #f1f5f9;
+}
+
+.tv-phone-flag {
+    width: 22px;
+    height: 15px;
+    object-fit: cover;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+    flex-shrink: 0;
+    display: block;
+}
+
+.tv-phone-dial {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.tv-phone-caret {
+    width: 14px;
+    height: 14px;
+    color: #6b7280;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.tv-phone-wrapper.is-open .tv-phone-caret {
+    transform: rotate(180deg);
+}
+
+.tv-phone-input.contact-field,
+.tv-phone-input {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 46px !important;
+    height: 46px !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 10px 14px !important;
+    margin: 0 !important;
+    border-radius: 0 3px 3px 0 !important;
+}
+
+.tv-phone-input.contact-field:focus,
+.tv-phone-input:focus {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.tv-phone-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 100%;
+    max-width: 340px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(0, 0, 0, 0.06);
+    z-index: 9999;
+    display: none;
+    overflow: hidden;
+}
+
+.tv-phone-wrapper.is-open .tv-phone-dropdown {
+    display: block;
+}
+
+.tv-phone-search-wrap {
+    padding: 10px;
+    border-bottom: 1px solid #f1f5f9;
+    background: #f8fafc;
+}
+
+.tv-phone-search-input {
+    width: 100%;
+    height: 38px;
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: #111827;
+    background: #ffffff;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.tv-phone-search-input:focus {
+    border-color: #202775;
+}
+
+.tv-phone-list {
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.tv-phone-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 10px;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: #111827;
+    transition: background-color 0.15s ease;
+}
+
+.tv-phone-option:hover,
+.tv-phone-option.is-selected {
+    background: #f1f5f9;
+}
+
+.tv-phone-option-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.tv-phone-option-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tv-phone-option-dial {
+    color: #6b7280;
+    font-size: 13px;
+    font-weight: 500;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.tv-phone-empty {
+    padding: 14px 12px;
+    text-align: center;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* ==========================================================================
+   Floating Consultation Modal Trigger Button (Above WhatsApp)
+   ========================================================================== */
+.tv-floating-modal-btn {
+    position: fixed !important;
+    bottom: 104px !important;
+    right: 30px !important;
+    width: 60px !important;
+    height: 60px !important;
+    z-index: 999998 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #2b389e 0%, #202775 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 24px rgba(32, 39, 117, 0.45), 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    animation: tv-modal-btn-enter 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), tv-modal-btn-float 3.2s ease-in-out 0.45s infinite !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+.tv-floating-modal-btn.tv-floating-modal-btn--standalone {
+    bottom: 30px !important;
+}
+
+.tv-floating-modal-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-color: #2b389e;
+    z-index: -1;
+    animation: tv-modal-btn-pulse 2.4s infinite ease-in-out;
+    opacity: 0.55;
+}
+
+.tv-floating-modal-dot {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #D40000;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 0 rgba(212, 0, 0, 0.7);
+    animation: tvWmPulse 2s infinite;
+    pointer-events: none;
+}
+
+.tv-floating-modal-btn svg {
+    width: 26px !important;
+    height: 26px !important;
+    display: block !important;
+    transition: transform 0.3s ease;
+    animation: tv-modal-icon-nudge 4.5s ease-in-out 1s infinite;
+}
+
+.tv-floating-modal-btn:hover {
+    animation-play-state: paused !important;
+    transform: scale(1.1) translateY(-4px) !important;
+    box-shadow: 0 12px 30px rgba(32, 39, 117, 0.6), 0 4px 12px rgba(0, 0, 0, 0.22) !important;
+}
+
+.tv-floating-modal-btn:hover svg {
+    animation: none !important;
+    transform: scale(1.08) rotate(-4deg);
+}
+
+.tv-floating-modal-btn:active {
+    transform: scale(0.95) translateY(0) !important;
+}
+
+.tv-floating-modal-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.tv-floating-modal-tooltip {
+    position: absolute;
+    right: 72px;
+    top: 50%;
+    transform: translateY(-50%) translateX(6px);
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 8px 13px;
+    border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(5, 9, 20, 0.28), 0 2px 8px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.tv-floating-modal-tooltip::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+    width: 10px;
+    height: 10px;
+    background: #ffffff;
+    border-top: 1px solid rgba(15, 23, 42, 0.12);
+    border-right: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.tv-floating-modal-btn:hover .tv-floating-modal-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+}
+
+@keyframes tv-modal-btn-enter {
+    0% {
+        opacity: 0;
+        transform: scale(0.6) translateY(18px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes tv-modal-btn-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes tv-modal-icon-nudge {
+
+    0%,
+    78%,
+    100% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    82% {
+        transform: rotate(-10deg) scale(1.06);
+    }
+
+    86% {
+        transform: rotate(10deg) scale(1.06);
+    }
+
+    90% {
+        transform: rotate(-6deg) scale(1.03);
+    }
+
+    94% {
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+@keyframes tv-modal-btn-pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.55;
+    }
+
+    50% {
+        transform: scale(1.24);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1.24);
+        opacity: 0;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .tv-floating-modal-btn {
+        bottom: 84px !important;
+        right: 20px !important;
+        width: 52px !important;
+        height: 52px !important;
+    }
+
+    .tv-floating-modal-btn.tv-floating-modal-btn--standalone {
+        bottom: 20px !important;
+    }
+
+    .tv-floating-modal-btn svg {
+        width: 22px !important;
+        height: 22px !important;
+    }
+
+    .tv-floating-modal-tooltip {
+        display: none !important;
+    }
 }
