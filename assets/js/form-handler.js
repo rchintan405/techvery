@@ -218,6 +218,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  function syncFloatingModalPosition() {
+    const modalBtn = document.getElementById("tv-floating-modal-btn");
+    if (!modalBtn) return;
+    if (document.querySelector(".floating-whatsapp-btn")) {
+      modalBtn.classList.remove("tv-floating-modal-btn--standalone");
+    } else {
+      modalBtn.classList.add("tv-floating-modal-btn--standalone");
+    }
+  }
+
   function initFloatingModalButton() {
     if (document.getElementById("tv-floating-modal-btn")) return;
 
@@ -225,9 +235,6 @@ document.addEventListener("DOMContentLoaded", function () {
     btn.type = "button";
     btn.id = "tv-floating-modal-btn";
     btn.className = "tv-floating-modal-btn";
-    if (!document.querySelector(".floating-whatsapp-btn")) {
-      btn.classList.add("tv-floating-modal-btn--standalone");
-    }
     btn.setAttribute("aria-label", "Schedule a Consultation");
     btn.innerHTML =
       '<span class="tv-floating-modal-dot" aria-hidden="true"></span>' +
@@ -245,6 +252,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     document.body.appendChild(btn);
+    setTimeout(syncFloatingModalPosition, 0);
+    window.addEventListener("load", syncFloatingModalPosition);
   }
 
   initFloatingModalButton();
