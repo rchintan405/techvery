@@ -4917,6 +4917,36 @@ body.tv-wm-locked {
     cursor: not-allowed;
 }
 
+.tv-wm-whatsapp-link {
+    display: block;
+    margin-top: 10px;
+    color: #202775;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.tv-wm-whatsapp-link:hover {
+    color: #D40000;
+}
+
+.tv-wm-whatsapp-success {
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: 18px auto 0;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #128c7e;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none !important;
+}
+
 .tv-wm-form-wrapper .w-form-done,
 .tv-wm-form-wrapper .w-form-fail {
     display: none;
@@ -5002,23 +5032,124 @@ body.tv-wm-locked {
     }
 }
 
-@media screen and (max-width: 480px) {
-    .tv-wm-founders {
-        gap: 10px;
+@media screen and (max-width: 767px) {
+    .tv-wm-overlay {
+        padding: 8px;
+        align-items: flex-start;
     }
 
-    .tv-wm-founder-card {
-        padding: 10px;
+    .tv-wm-dialog {
+        max-height: calc(100vh - 16px);
+        max-height: calc(100dvh - 16px);
+        overflow-y: auto;
+        border-radius: 16px;
     }
 
-    .tv-wm-founder-name {
+    .tv-wm-right {
+        order: -1;
+        overflow: visible;
+        padding: 18px 16px 16px;
+    }
+
+    .tv-wm-left {
+        order: 1;
+        padding: 16px 12px;
+        gap: 14px;
+    }
+
+    .tv-wm-left-title {
+        font-size: 21px;
+        margin-bottom: 8px;
+    }
+
+    .tv-wm-left-desc {
         font-size: 13px;
     }
 
-    .tv-wm-founder-role {
-        font-size: 11px;
+    .tv-wm-founders {
+        gap: 8px;
     }
 
+    .tv-wm-founder-card {
+        min-width: 0;
+        padding: 4px;
+        flex-direction: row;
+        align-items: center;
+        gap: 4px;
+        border-radius: 12px;
+    }
+
+    .tv-wm-founder-img-wrap {
+        width: 48px;
+        height: 48px;
+        flex: 0 0 48px;
+        aspect-ratio: auto;
+        border-radius: 50%;
+    }
+
+    .tv-wm-founder-meta {
+        min-width: 0;
+        display: block;
+    }
+
+    .tv-wm-founder-name {
+        overflow: hidden;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .tv-wm-founder-role {
+        overflow: hidden;
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    .tv-wm-linkedin-btn {
+        display: none;
+    }
+
+    .tv-wm-form-header {
+        margin-bottom: 10px;
+    }
+
+    .tv-wm-form-title {
+        font-size: 20px;
+    }
+
+    .tv-wm-form-subtitle {
+        font-size: 13px;
+    }
+
+    .tv-wm-form-divider {
+        margin-bottom: 10px;
+    }
+
+    .tv-wm-fields {
+        gap: 7px;
+        margin-bottom: 8px;
+    }
+
+    .tv-wm-input,
+    .tv-wm-select {
+        height: 42px;
+        padding: 9px 12px;
+    }
+
+    .tv-wm-select {
+        padding-right: 36px;
+    }
+
+    .tv-wm-textarea {
+        min-height: 56px;
+        padding: 9px 12px;
+    }
+
+    .tv-wm-submit-btn {
+        height: 44px;
+    }
+}
+
+@media screen and (max-width: 480px) {
     .tv-wm-input,
     .tv-wm-textarea {
         font-size: 16px;

@@ -1,39 +1,25 @@
 document.addEventListener("DOMContentLoaded", function () {
-  const WELCOME_MODAL_COOKIE = "techvery_welcome_modal_show";
-
-  function getCookie(name) {
-    const prefix = name + "=";
-    const parts = document.cookie ? document.cookie.split(";") : [];
-    for (let i = 0; i < parts.length; i++) {
-      const item = parts[i].trim();
-      if (item.indexOf(prefix) === 0) {
-        return decodeURIComponent(item.substring(prefix.length));
-      }
-    }
-    return null;
-  }
-
-  function setWelcomeModalShowFalse() {
-    document.cookie = WELCOME_MODAL_COOKIE + "=false; path=/; max-age=315360000; SameSite=Lax";
-    if (window.location.protocol === "file:") {
-      try {
-        localStorage.setItem(WELCOME_MODAL_COOKIE, "false");
-      } catch (err) { }
-    }
-  }
+  const WELCOME_MODAL_CLOSED_UNTIL = "techvery_welcome_modal_closed_until";
+  const WELCOME_MODAL_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
+  const WHATSAPP_URL = "https://wa.me/971542817257?text=Hi%20Techvery%2C%20I%20would%20like%20to%20book%20a%20free%20strategy%20meeting.";
 
   function shouldShowWelcomeModal() {
-    if (getCookie(WELCOME_MODAL_COOKIE) === "false") {
-      return false;
-    }
-    if (window.location.protocol === "file:") {
-      try {
-        if (localStorage.getItem(WELCOME_MODAL_COOKIE) === "false") {
-          return false;
-        }
-      } catch (err) { }
+    try {
+      const closedUntil = Number(localStorage.getItem(WELCOME_MODAL_CLOSED_UNTIL));
+      if (closedUntil > Date.now()) return false;
+      if (closedUntil) localStorage.removeItem(WELCOME_MODAL_CLOSED_UNTIL);
+    } catch (err) {
+      console.warn("Unable to read welcome popup preference:", err);
     }
     return true;
+  }
+
+  function rememberWelcomeModalClose() {
+    try {
+      localStorage.setItem(WELCOME_MODAL_CLOSED_UNTIL, String(Date.now() + WELCOME_MODAL_COOLDOWN_MS));
+    } catch (err) {
+      console.warn("Unable to save welcome popup preference:", err);
+    }
   }
 
   function getAssetsBasePath() {
@@ -81,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="tv-wm-left-top">' +
       '<div class="tv-wm-badge"><span class="tv-wm-badge-dot"></span><span>Dubai &amp; Virtual Meetings</span></div>' +
       '<h2 id="tv-wm-heading" class="tv-wm-left-title">Book a Free Strategy Meeting</h2>' +
-      '<p class="tv-wm-left-desc">Aliah and Ankur will be in Dubai shortly for upcoming client engagements. Schedule an immediate virtual consultation today or reserve an in-person meeting during their visit to discuss your technology roadmap.</p>' +
+      '<p class="tv-wm-left-desc">Talk to the Techvery team online today, or meet us in person at our Business Bay office in Dubai. Share a few details and we will confirm a time within one working day.</p>' +
       "</div>" +
       '<div class="tv-wm-founders">' +
       '<div class="tv-wm-founder-card">' +
@@ -118,13 +104,13 @@ document.addEventListener("DOMContentLoaded", function () {
       '<polygon points="23 7 16 12 23 17 23 7"></polygon>' +
       '<rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>' +
       "</svg>" +
-      "<span>Instant virtual &amp; upcoming Dubai meetings</span>" +
+      "<span>Online today or in person in Dubai</span>" +
       "</div>" +
       "</div>" +
       '<div class="tv-wm-right">' +
       '<div class="tv-wm-form-header">' +
       '<h3 class="tv-wm-form-title">Schedule a Free Consultation</h3>' +
-      '<p class="tv-wm-form-subtitle">Share your details to arrange an instant virtual meeting or an upcoming Dubai meeting.</p>' +
+      '<p class="tv-wm-form-subtitle">Share your details to arrange a virtual meeting or an in-person meeting in Dubai.</p>' +
       "</div>" +
       '<div class="tv-wm-form-divider"></div>' +
       '<div class="tv-wm-form-wrapper">' +
@@ -133,6 +119,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="tv-wm-fields">' +
       '<input class="tv-wm-input" maxlength="256" name="Full Name" data-name="CTA Name" placeholder="Full Name" type="text" id="tv-wm-name" required />' +
       '<input class="tv-wm-input" maxlength="256" name="Email" data-name="Email" placeholder="E-Mail" type="email" id="tv-wm-email" required />' +
+      '<input class="tv-wm-input" maxlength="32" name="Phone" data-name="Phone / WhatsApp" placeholder="+971 5X XXX XXXX" type="tel" id="tv-wm-phone" />' +
       '<input class="tv-wm-input" maxlength="256" name="Company Name" data-name="Name" placeholder="Company Name" type="text" id="tv-wm-company" />' +
       '<select class="tv-wm-select" id="tv-wm-meeting-type" name="Meeting Type" data-name="Meeting Type" required>' +
       '<option value="Virtual Meeting" selected>Virtual Meeting</option>' +
@@ -141,6 +128,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<textarea class="tv-wm-textarea" maxlength="5000" id="tv-wm-message" name="Message" data-name="Field" placeholder="Your Message"></textarea>' +
       "</div>" +
       '<input type="submit" data-wait="Please wait..." class="tv-wm-submit-btn" value="Submit" />' +
+      '<a class="tv-wm-whatsapp-link" href="' + WHATSAPP_URL + '" target="_blank" rel="noopener noreferrer">Prefer WhatsApp? Chat with us now</a>' +
       "</form>" +
       '<div class="w-form-done">' +
       '<div class="tv-wm-status-icon tv-wm-status-icon--success">' +
@@ -148,8 +136,9 @@ document.addEventListener("DOMContentLoaded", function () {
       '<polyline points="20 6 9 17 4 12"></polyline>' +
       "</svg>" +
       "</div>" +
-      '<div class="tv-wm-status-text">Thanks! Our team will get back to you shortly</div>' +
-      '<div class="tv-wm-status-subtext">We look forward to connecting with you virtually or in Dubai soon.</div>' +
+      '<div class="tv-wm-status-text"></div>' +
+      '<div class="tv-wm-status-subtext" style="display:none"></div>' +
+      '<a class="tv-wm-whatsapp-success" href="' + WHATSAPP_URL + '" target="_blank" rel="noopener noreferrer" style="display:none">Chat on WhatsApp</a>' +
       "</div>" +
       '<div class="w-form-fail">' +
       '<div class="tv-wm-status-icon tv-wm-status-icon--error">' +
@@ -173,7 +162,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function closeModal() {
-      setWelcomeModalShowFalse();
+      rememberWelcomeModalClose();
       if ((window.location.hash || "").toLowerCase() === "#schedule" && window.history && typeof window.history.replaceState === "function") {
         window.history.replaceState(null, "", window.location.pathname + window.location.search);
       }
@@ -264,13 +253,54 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   initFloatingModalButton();
-  openWelcomeModal({ force: isScheduleHash(), delayMs: isScheduleHash() ? 150 : 350 });
+  if (isScheduleHash()) {
+    openWelcomeModal({ force: true, delayMs: 0 });
+  } else {
+    let autoOpenTriggered = false;
+    let autoOpenTimer;
+    const cleanupAutoOpen = function () {
+      window.clearTimeout(autoOpenTimer);
+      window.removeEventListener("scroll", checkScrollForAutoOpen);
+    };
+    const triggerAutoOpen = function () {
+      if (autoOpenTriggered) return;
+      autoOpenTriggered = true;
+      cleanupAutoOpen();
+      openWelcomeModal({ delayMs: 0 });
+    };
+    const checkScrollForAutoOpen = function () {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollableHeight > 0 && window.scrollY / scrollableHeight >= 0.4) {
+        triggerAutoOpen();
+      }
+    };
+
+    if (shouldShowWelcomeModal()) {
+      autoOpenTimer = window.setTimeout(triggerAutoOpen, 8000);
+      window.addEventListener("scroll", checkScrollForAutoOpen, { passive: true });
+    }
+  }
 
   window.addEventListener("hashchange", function () {
     if (isScheduleHash()) {
       openWelcomeModal({ force: true, delayMs: 0 });
     }
   });
+
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest ? event.target.closest("a") : null;
+    if (!link) return;
+
+    const relativeLabel = link.querySelector(".primary-button-text.is-relative");
+    const label = (relativeLabel ? relativeLabel.textContent : link.textContent)
+      .replace(/\s+/g, " ")
+      .trim()
+      .toUpperCase();
+    if (link.id === "hero-cta-discuss" || (link.classList.contains("hero-1-primary-button") && /^LET[’']S TALK$/.test(label))) {
+      event.preventDefault();
+      openWelcomeModal({ force: true, delayMs: 0 });
+    }
+  }, true);
 
   function initPhoneCountrySelectors() {
     const telInputs = document.querySelectorAll('input[type="tel"]');
@@ -478,7 +508,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ];
 
     telInputs.forEach(function (input) {
-      if (input.closest(".tv-phone-wrapper")) return;
+      if (input.closest(".tv-phone-wrapper") || input.closest("#tv-welcome-modal")) return;
 
       let selected = countries[0]; // Default: United Arab Emirates (+971)
 
@@ -865,16 +895,9 @@ document.addEventListener("DOMContentLoaded", function () {
         if (doneMessage) {
           if (form.id === "tv-welcome-modal-form") {
             const titleEl = doneMessage.querySelector(".tv-wm-status-text");
-            const subtextEl = doneMessage.querySelector(".tv-wm-status-subtext");
-            const meetingType = (payload["Meeting Type"] || "").toLowerCase();
-            if (meetingType.includes("in-person")) {
-              if (titleEl) titleEl.textContent = "Your in-person meeting request has been received.";
-              if (subtextEl) subtextEl.textContent = "Our team will reach out shortly to coordinate and confirm a convenient time for your meeting.";
-            } else {
-              if (titleEl) titleEl.textContent = "Your virtual consultation request has been received.";
-              if (subtextEl) subtextEl.textContent = "Our team will reach out shortly with a calendar invitation and virtual meeting link.";
-            }
-            setWelcomeModalShowFalse();
+            const whatsappLink = doneMessage.querySelector(".tv-wm-whatsapp-success");
+            if (titleEl) titleEl.textContent = "Thank you, " + (payload["Name"] || "there") + ". We will reply within one working day by email or WhatsApp.";
+            if (whatsappLink) whatsappLink.style.display = "inline-flex";
             doneMessage.style.display = "block";
           } else {
             upgradeStandardStatusCards(formWrapper);
