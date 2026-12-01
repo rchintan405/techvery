@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<p class="tv-wm-left-desc">Talk to the Techvery team online today, or meet us in person at our Business Bay office in Dubai. Share a few details and we will confirm a time within one working day.</p>' +
       "</div>" +
       '<div class="tv-wm-founders">' +
-      '<div class="tv-wm-founder-card">' +
+      '<a href="https://www.linkedin.com/in/aliahgrace/" target="_blank" rel="noopener noreferrer" class="tv-wm-founder-card" aria-label="View Aliah Miranda on LinkedIn">' +
       '<div class="tv-wm-founder-img-wrap">' +
       '<img src="' + assetsBase + 'images/aliha.jpg" alt="Aliah Miranda" class="tv-wm-founder-img" />' +
       "</div>" +
@@ -79,12 +79,12 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="tv-wm-founder-name">Aliah Miranda</div>' +
       '<div class="tv-wm-founder-role">Co-Founder &amp; CTO</div>' +
       "</div>" +
-      '<a href="https://www.linkedin.com/in/aliahgrace/" target="_blank" rel="noopener noreferrer" class="tv-wm-linkedin-btn" aria-label="Aliah Miranda LinkedIn">' +
+      '<span class="tv-wm-linkedin-btn" aria-hidden="true">' +
       linkedInSvg +
+      "</span>" +
+      "</div>" +
       "</a>" +
-      "</div>" +
-      "</div>" +
-      '<div class="tv-wm-founder-card">' +
+      '<a href="https://www.linkedin.com/in/ankur-patel-804928b9/" target="_blank" rel="noopener noreferrer" class="tv-wm-founder-card" aria-label="View Ankur Patel on LinkedIn">' +
       '<div class="tv-wm-founder-img-wrap">' +
       '<img src="' + assetsBase + 'images/ankursir.png" alt="Ankur Patel" class="tv-wm-founder-img" />' +
       "</div>" +
@@ -93,11 +93,11 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="tv-wm-founder-name">Ankur Patel</div>' +
       '<div class="tv-wm-founder-role">Co-Founder &amp; CEO</div>' +
       "</div>" +
-      '<a href="https://www.linkedin.com/in/ankur-patel-804928b9/" target="_blank" rel="noopener noreferrer" class="tv-wm-linkedin-btn" aria-label="Ankur Patel LinkedIn">' +
+      '<span class="tv-wm-linkedin-btn" aria-hidden="true">' +
       linkedInSvg +
+      "</span>" +
+      "</div>" +
       "</a>" +
-      "</div>" +
-      "</div>" +
       "</div>" +
       '<div class="tv-wm-location">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -252,6 +252,29 @@ document.addEventListener("DOMContentLoaded", function () {
     return (window.location.hash || "").toLowerCase() === "#schedule";
   }
 
+  function initHeaderMeetingButton() {
+    document.querySelectorAll(".hero-1-primary-button").forEach(function (contactLink) {
+      const label = contactLink.querySelector(".primary-button-text.is-relative");
+      if (!label || !/^LET[’']S TALK$/i.test(label.textContent.trim())) return;
+
+      const headerActions = contactLink.closest(".nav-right-container");
+      if (!headerActions || headerActions.querySelector(".tv-header-meeting-btn")) return;
+
+      const meetingButton = document.createElement("a");
+      meetingButton.className = "tv-header-meeting-btn";
+      meetingButton.href = "#schedule";
+      meetingButton.textContent = "Book a Free Meeting";
+      meetingButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        openWelcomeModal({ force: true, delayMs: 0 });
+      });
+
+      const contactButtonWrapper = contactLink.closest(".hero-1-button-wrapper") || contactLink;
+      headerActions.insertBefore(meetingButton, contactButtonWrapper);
+    });
+  }
+
+  initHeaderMeetingButton();
   initFloatingModalButton();
   if (isScheduleHash()) {
     openWelcomeModal({ force: true, delayMs: 0 });
@@ -291,12 +314,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const link = event.target.closest ? event.target.closest("a") : null;
     if (!link) return;
 
-    const relativeLabel = link.querySelector(".primary-button-text.is-relative");
-    const label = (relativeLabel ? relativeLabel.textContent : link.textContent)
-      .replace(/\s+/g, " ")
-      .trim()
-      .toUpperCase();
-    if (link.id === "hero-cta-discuss" || (link.classList.contains("hero-1-primary-button") && /^LET[’']S TALK$/.test(label))) {
+    if (link.id === "hero-cta-discuss") {
       event.preventDefault();
       openWelcomeModal({ force: true, delayMs: 0 });
     }
